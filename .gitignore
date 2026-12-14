@@ -1,0 +1,26 @@
+
+# Compilació .NET
+**/bin/
+**/obj/
+
+# Fitxers de Visual Studio
+.vs/
+*.user
+*.suo
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Bases de dades SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Fitxers temporals
+*.log
+*.tmp
+
+# Sistema operatiu
+.DS_Store
+Thumbs.db

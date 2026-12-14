@@ -1,0 +1,145 @@
+
+@baseUrl = http://localhost:5080
+@idLloc = 1
+@idUsuari = 1
+
+### 1. FUNCIONALITATS
+
+GET {{baseUrl}}/api/funcionalitats
+
+
+### 2. LLISTAT DE LLOCS
+
+GET {{baseUrl}}/api/llocs
+
+### 3. LLOCS AMB FILTRES
+
+GET {{baseUrl}}/api/llocs?idZona=1&pagina=1&mida=5
+
+### 4. CERCA DE LLOCS
+
+GET {{baseUrl}}/api/llocs?cerca=parc
+
+### 5. FILTRE PER TIPUS
+
+GET {{baseUrl}}/api/llocs?tipus=WC
+
+### 6. DETALL D'UN LLOC
+
+GET {{baseUrl}}/api/llocs/{{idLloc}}
+
+### 7. DETALL D'UN LLOC INEXISTENT
+
+GET {{baseUrl}}/api/llocs/999
+
+### 8. LLISTAT DE ZONES
+
+GET {{baseUrl}}/api/zones
+
+### 9. LLISTAT D'USUARIS
+
+GET {{baseUrl}}/api/usuaris
+
+### 10. RESsenyes D'UN LLOC
+
+GET {{baseUrl}}/api/llocs/{{idLloc}}/ressenyes
+
+### RESsenyes d'un lloc inexistent
+GET http://localhost:5080/api/llocs/999/ressenyes
+
+### 11. RESsenyes ORDENADES PER MILLORS
+
+GET {{baseUrl}}/api/llocs/{{idLloc}}/ressenyes?ordre=millors
+
+### 12. RESsenyes ORDENADES PER PITJORS
+
+GET {{baseUrl}}/api/llocs/{{idLloc}}/ressenyes?ordre=pitjors
+
+### 13. RESsenyes AMB PAGINACIÓ
+
+GET {{baseUrl}}/api/llocs/{{idLloc}}/ressenyes?pagina=1&mida=5
+
+### 14. POST - Ressenya CORRECTA
+
+POST {{baseUrl}}/api/llocs/3/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{
+  "neteja": 4,
+  "olor": 4,
+  "privacitat": 5,
+  "comentari": "Prova de ressenya des de Rider"
+}
+
+
+### 15. POST - ERROR 400: PUNTUACIÓ INCORRECTA
+
+POST {{baseUrl}}/api/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{
+  "neteja": 7,
+  "olor": 4,
+  "privacitat": 5,
+  "comentari": "Prova de validació"
+}
+
+
+### 16. POST - ERROR 401: SENSE CAPÇALERA
+
+POST {{baseUrl}}/api/llocs/1/ressenyes
+Content-Type: application/json
+
+{
+  "neteja": 4,
+  "olor": 4,
+  "privacitat": 4,
+  "comentari": "Prova sense usuari"
+}
+
+
+### 17. POST - ERROR 404: LLOC INEXISTENT
+
+POST {{baseUrl}}/api/llocs/999/ressenyes
+Content-Type: application/json
+X-Usuari-Id: {{idUsuari}}
+
+{
+  "neteja": 4,
+  "olor": 4,
+  "privacitat": 4,
+  "comentari": "Prova lloc inexistent"
+}
+
+
+### 18. POST - ERROR 403: RESsenyar EL PROPI LLOC
+
+# Substitueix 1 pel ID d'un lloc creat per l'usuari 1.
+POST {{baseUrl}}/api/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 1
+
+{
+  "neteja": 4,
+  "olor": 4,
+  "privacitat": 4,
+  "comentari": "Prova de prohibició"
+}
+
+
+### 19. POST - ERROR 409: RESsenya DUPLICADA
+
+# Substitueix els IDs per una parella lloc/usuari
+# que ja tingui una ressenya.
+POST {{baseUrl}}/api/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{
+  "neteja": 4,
+  "olor": 4,
+  "privacitat": 4,
+  "comentari": "Prova de duplicat"
+}

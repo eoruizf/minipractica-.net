@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/LlocsPublics/">
+    <Project Path="LlocsPublics/CMaps.Consola/CMaps.Consola.csproj" />
+    <Project Path="LlocsPublics/CMaps.Data/CMaps.Data.csproj" />
+  </Folder>
+  <Project Path="CMaps.Api/CMaps.Api.csproj" />
+</Solution>
